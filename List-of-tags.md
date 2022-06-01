@@ -2,32 +2,46 @@
 
 ## Values
 
-### \<fus-v _variable_ /\>
+### `<fus-out v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦" />`
 
 Place a value of the _variable_.
 
 ```HTML
-<div class="item-name"><fus-v item.name /></div>
+<div class="item-name"><fus-out v="item.name" /></div>
 ```
 
-### \<fus-if _variable_ \>
+### `<fus-if 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦>`
 
-Place if _condition_ is evaluated as true.
+Place if _condition_.
 
 ```HTML
-<fus-if item.stock>
+<fus-if v="item.stock">
   <button class="buy-item">Buy</button>
 </fus-if>
 ```
 
-### \<fus-if-not _variable_ \>
-
-Place if _condition_ is evaluated as false.
+- NOT attribute: `not` (can be used with attributes below)
+- Required attributes (one of them):
+  - `v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+  - `is-null="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+  - `has="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+- Comparison attributes with `v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"` (AND if multiple specified):
+  - `eq="𝘷𝘢𝘭𝘶𝘦"`
+  - `less-than="𝘷𝘢𝘭𝘶𝘦"`
+  - `more-than="𝘷𝘢𝘭𝘶𝘦"`
+  - `less-than-eq="𝘷𝘢𝘭𝘶𝘦"`
+  - `more-than-eq="𝘷𝘢𝘭𝘶𝘦"`
+- Comparison between variables with `v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`:
+  - `eq-v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+  - `less-than-v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+  - `more-than-v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+  - `less-than-eq-v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
+  - `more-than-eq-v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"`
 
 ```HTML
-<fus-if-not item.stock>
-  <div>Out of stock</div>
-</fus-if-not>
+<fus-if not v="item.stock"><div>Out of stock</div></fus-if>
+<fus-if v="item.stock" less-than="5"><div>Low stocks.</div></fus-if>
+<fus-if v="item.stock" more-than-eq="5" less-than="10"><div>Low stocks soon.</div></fus-if>
 ```
 
 ### \<fus-else\>
@@ -35,12 +49,21 @@ Place if _condition_ is evaluated as false.
 Place if the evaluation on the above element is not true.
 
 ```HTML
-<fus-if item.stock>
+<fus-if v="item.stock">
   <button class="buy-item">Buy</button>
 </fus-if>
 <fus-else>
   <div>Out of stock</div>
 </fus-else>
+```
+
+### \<fus-else-if v="_variable_"\>
+
+Else if.
+
+```HTML
+<fus-if not v="item.stock"><div>Out of stock</div></fus-if>
+<fus-else-if v="item.stock" less-than="5"><div>Low stocks.</div></fus-else-if>
 ```
 
 ### \<fus-with _var_name_1_="_variable_1_" _var_name_2_="_variable_2_" ... \>
@@ -66,7 +89,7 @@ Import the variable _variable_ as _var_name_ for the element
 
 ## Flows
 
-### \<fus-for _var_name_="_iterable_"\>
+### `<fus-for 𝘷𝘢𝘳𝘯𝘢𝘮𝘦="𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦">`
 
 Place repeatly using the element of _iterable_ as _var_name_.
 
@@ -78,11 +101,18 @@ Place repeatly using the element of _iterable_ as _var_name_.
 </ul>
 ```
 
+- Optional attributes:
+  - `offset="𝘪𝘯𝘥𝘦𝘹"` : Set a offset (start) index
+  - `until="𝘪𝘯𝘥𝘦𝘹"` : Set a end (last) index
+  - `limit="𝘴𝘪𝘻𝘦"` : Set a limit of loop
+  - `count:𝘷𝘢𝘳𝘯𝘢𝘮𝘦="𝘴𝘵𝘢𝘳𝘵"` : Use a counter 𝘷𝘢𝘳𝘯𝘢𝘮𝘦 from value 𝘴𝘵𝘢𝘳𝘵
+
 ```HTML
 <table>
   <tr><th>name</th><th>price</th><th>stock</th></tr>
-  <fus-for item="items">
+  <fus-for item="items" count:i="1">
     <tr>
+      <td class="index">#<fus-out v="i" /></td>
       <td class="item-name" fus-v="item.name"></td>
       <td class="price" fus-v="item.price"></td>
       <td class="stock" fus-v="item.stock"></td>
@@ -107,11 +137,11 @@ Place if there are no elements on the above element.
 </table>
 ```
 
-### \<fus-while v="_condition_"\>
+### `<fus-while until="𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯">`
 
-Place repeatly while _condition_ is evaluated as true.
+Place repeatly while 𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯 is evaluated as true.
 
-### \<fus-switch _variable_ \>
+### \<fus-switch v="_variable_" \>
 
 Start a switch branch using _variable_
 
@@ -120,7 +150,7 @@ Start a switch branch using _variable_
 Place the element if the value specified by fus-switch is _value_
 
 ```HTML
-<fus-switch message.kind>
+<fus-switch v="message.kind">
   <fus-case value="notify"><div class="message">Notify</div>...</fus-case>
   <fus-case value="warning"><div class="message">Warning</div>...</fus-case>
   <fus-case value="error"><div class="message">Error</div>...</fus-case>
@@ -195,21 +225,35 @@ Define the block for fus-except, fus-no-except, fus-finally
 
 ## Functions
 
-### \<fus-def name="_name_" arg:_arg_name_1_ arg:_arg_name_2_ ... \>
+### Define a function
 
 Define a new function _name_ with argument(s) _arg_name_
 
 ```HTML
+<fus-def name="𝘯𝘢𝘮𝘦" arg:_arg_name_1_ arg:_arg_name_2_ ... >
+  ...
+</fus-def>
+```
+
+Example:
+
+```HTML
 <fus-def name="item-panel" arg:item>
   <div class="item-panel">
-    <div class="item-name" fus-v="item.name"></div> ...
+    <div class="item-name" fus-v="item.name"></div>
   </div>
 </fus-def>
 ```
 
-### \<fus-use name="_name_" arg:_arg_name_1_="_arg_val_1_" arg:_arg_name_2_="_arg_val_2_" ... \/>
+### Use a function
 
 Apply the function _name_ with argument(s) _arg_name_, _arg_val_
+
+```HTML
+<fus-use name="𝘯𝘢𝘮𝘦" arg:_arg_name_1_="𝘢𝘳𝘨_𝘷𝘢𝘭_1" arg:_arg_name_2_="𝘢𝘳𝘨_𝘷𝘢𝘭_2" ... />
+```
+
+Example:
 
 ```HTML
 <fus-use name="item-panel" arg:item="main-item" />
@@ -217,11 +261,27 @@ Apply the function _name_ with argument(s) _arg_name_, _arg_val_
 
 ## Comments
 
-### \<fus-comment\>
-
-Comments.
+Comment on non-fus tag:
 
 ```HTML
-<fus-comment>Use the defined function `item-panel.`</fus-comment>
-<fus-use name="item-panel" arg:item="main-item" />
+<div fus--="...𝘤𝘰𝘮𝘮𝘦𝘯𝘵𝘴..."> ... </div>
+```
+
+Comment on fus tag:
+
+```HTML
+<fus-def ... --="...𝘤𝘰𝘮𝘮𝘦𝘯𝘵𝘴..."> ... </fus-def>
+```
+
+Block comment:
+
+```HTML
+<fus-->...𝘤𝘰𝘮𝘮𝘦𝘯𝘵𝘴...</fus-->
+```
+
+Example:
+
+```HTML
+<fus-->Use the defined function `item-panel.`</fus-->
+<fus-use name="item-panel" arg:item="main-item" --="pass main item object" />
 ```
