@@ -20,7 +20,7 @@ Place if _condition_ is evaluated as true.
 </fus-if>
 ```
 
-### \<fus-if-not _variable_"\>
+### \<fus-if-not _variable_ \>
 
 Place if _condition_ is evaluated as false.
 
