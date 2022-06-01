@@ -1,2 +1,5 @@
-Welcome to the fusen wiki!
+# Fusen
+HTML based data template engine
+
+Welcome to the fusen wiki!  
 Now in development.
