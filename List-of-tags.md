@@ -10,9 +10,9 @@ Place a value of the _variable_.
 <div class="item-name"><fus-out v="item.name" /></div>
 ```
 
-### `<fus-if 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦>`
+### `<fus-if v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦">`
 
-Place if _condition_.
+Place this element if a value of 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 is evaluated as true.
 
 ```HTML
 <fus-if v="item.stock">
@@ -46,7 +46,7 @@ Place if _condition_.
 
 ### \<fus-else\>
 
-Place if the evaluation on the above element is not true.
+Place this element if the evaluation on the above element is not true.
 
 ```HTML
 <fus-if v="item.stock">
@@ -57,65 +57,73 @@ Place if the evaluation on the above element is not true.
 </fus-else>
 ```
 
-### \<fus-else-if v="_variable_"\>
+### \<fus-else-if v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"\>
 
-Else if.
+Place this element if the evaluation on the above element is not true
+and a value of 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 is evaluated as true.
 
 ```HTML
 <fus-if not v="item.stock"><div>Out of stock</div></fus-if>
 <fus-else-if v="item.stock" less-than="5"><div>Low stocks.</div></fus-else-if>
 ```
 
-### \<fus-with _var_name_1_="_variable_1_" _var_name_2_="_variable_2_" ... \>
+### \<fus-with v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦" \>
 
-Import the variable _variable_ as _var_name_ for the element
+Import the variable 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 as `.` inside this element.
 
 ```HTML
-<fus-with item="main_data.main_item">
+<fus-with v="main_data.main_item" as="item">
+  <dl class="item-info">
+    <dt>Item name</dt>
+    <dd fus-v=".name"></dd> <!-- main_data.main_item.name -->
+    ... 
+  </dl>
+</fus-with>
+```
+
+### \<fus-with v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦" as="𝘯𝘢𝘮𝘦" \>
+
+Import the variable 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 as 𝘯𝘢𝘮𝘦 inside this element
+
+```HTML
+<fus-with v="main_data.main_item" as="item">
   <dl class="item-info">
     <dt>Item name</dt><dd fus-v="item.name"></dd> ...
   </dl>
 </fus-with>
 ```
 
-```HTML
-<fus-with user="sale_log.user" item="sale_log.item">
-  <dl class="item-info">
-    <dt>User</dt><dd><fus-v user.name /></dd> ...
-    <dt>Item name</dt><dd><fus-v item.name /></dd> ...
-  </dl>
-</fus-with>
-```
-
 ## Flows
 
-### `<fus-for 𝘷𝘢𝘳𝘯𝘢𝘮𝘦="𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦">`
+### `<fus-for v="𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦">`
 
-Place repeatly using the element of _iterable_ as _var_name_.
+Clone this element repeatly using the values in the variable 𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦.
 
 ```HTML
 <ul>
-  <fus-for item="items">
-    <li><fus-v item.name /></li>
+  <fus-for v="items">
+    <li>{{.name}}</li>
   </fus-for>
 </ul>
 ```
 
 - Optional attributes:
+  - `as="𝘯𝘢𝘮𝘦"` : Set a variable name for values in the 𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦
   - `offset="𝘪𝘯𝘥𝘦𝘹"` : Set a offset (start) index
   - `until="𝘪𝘯𝘥𝘦𝘹"` : Set a end (last) index
   - `limit="𝘴𝘪𝘻𝘦"` : Set a limit of loop
-  - `count:𝘷𝘢𝘳𝘯𝘢𝘮𝘦="𝘴𝘵𝘢𝘳𝘵"` : Use a counter 𝘷𝘢𝘳𝘯𝘢𝘮𝘦 from value 𝘴𝘵𝘢𝘳𝘵
+  - `count-as="𝘯𝘢𝘮𝘦"` : Use a counter as 𝘷𝘢𝘳𝘯𝘢𝘮𝘦
+  - `count-start="𝘴𝘵𝘢𝘳𝘵"` : Set a start value of counter
 
 ```HTML
 <table>
   <tr><th>name</th><th>price</th><th>stock</th></tr>
-  <fus-for item="items" count:i="1">
+  <fus-for v="items" as="item" count-as="i" count-start="1">
     <tr>
-      <td class="index">#<fus-out v="i" /></td>
-      <td class="item-name" fus-v="item.name"></td>
-      <td class="price" fus-v="item.price"></td>
-      <td class="stock" fus-v="item.stock"></td>
+      <td class="index">#{{i}}</td>
+      <td class="item-name">{{item.name}}</td>
+      <td class="price">{{item.price}}</td>
+      <td class="stock">{{item.stock}}</td>
     </tr>
   </fus-for>
 </table>
@@ -128,7 +136,7 @@ Place if there are no elements on the above element.
 ```HTML
 <table>
   <tr> ... </tr>
-  <fus-for item="items">
+  <fus-for v="items" as="item">
     <tr> ... </tr>
   </fus-for>
   <fus-for-else>
@@ -141,13 +149,13 @@ Place if there are no elements on the above element.
 
 Place repeatly while 𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯 is evaluated as true.
 
-### \<fus-switch v="_variable_" \>
+### \<fus-switch v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦" \>
 
-Start a switch branch using _variable_
+Start a switch branch using 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦
 
-### <fus-case value="_value_"\>
+### <fus-case value="𝘷𝘢𝘭𝘶𝘦"\>
 
-Place the element if the value specified by fus-switch is _value_
+Place the element if the value specified by fus-switch is 𝘷𝘢𝘭𝘶𝘦
 
 ```HTML
 <fus-switch v="message.kind">
@@ -162,7 +170,7 @@ Place the element if the value specified by fus-switch is _value_
 Place the element if the value specified by fus-switch is not matched
 
 ```HTML
-<fus-switch message.kind>
+<fus-switch v="message.kind">
   <fus-case value="notify"><div class="message">Notify</div>...</fus-case>
   <fus-case value="warning"><div class="message">Warning</div>...</fus-case>
   <fus-case value="error"><div class="message">Error</div>...</fus-case>
@@ -188,7 +196,7 @@ Place the element if the above element raises any exception
 Place if the above element process have been finished without any exceptions
 
 ```HTML
-<dl class="item-info" fus-with:item="main_data.main_item">
+<dl class="item-info">
   <dt>Item name</dt><dd fus-v="item.name"></dd> ...
 </dl>
 <fus-except><div class="error-message">Failed to load item.</div></fus-except>
@@ -200,7 +208,7 @@ Place if the above element process have been finished without any exceptions
 Place if the above element process have been finished
 
 ```HTML
-<dl class="item-info" fus-with:item="main_data.main_item">
+<dl class="item-info">
   <dt>Item name</dt><dd fus-v="item.name"></dd> ...
 </dl>
 <fus-except><div class="error-message">Failed to load item.</div></fus-except>
@@ -227,10 +235,10 @@ Define the block for fus-except, fus-no-except, fus-finally
 
 ### Define a function
 
-Define a new function _name_ with argument(s) _arg_name_
+Define a new function 𝘯𝘢𝘮𝘦 with argument(s) 𝘢𝘳𝘨_𝘯𝘢𝘮𝘦
 
 ```HTML
-<fus-def name="𝘯𝘢𝘮𝘦" arg:_arg_name_1_ arg:_arg_name_2_ ... >
+<fus-def name="𝘯𝘢𝘮𝘦" arg:𝘢𝘳𝘨_𝘯𝘢𝘮𝘦_1 arg:𝘢𝘳𝘨_𝘯𝘢𝘮𝘦_2 ... >
   ...
 </fus-def>
 ```
@@ -247,10 +255,10 @@ Example:
 
 ### Use a function
 
-Apply the function _name_ with argument(s) _arg_name_, _arg_val_
+Apply the function _name_ with argument(s) 𝘢𝘳𝘨_𝘯𝘢𝘮𝘦, and its value(s) 𝘢𝘳𝘨_𝘷𝘢𝘭
 
 ```HTML
-<fus-use name="𝘯𝘢𝘮𝘦" arg:_arg_name_1_="𝘢𝘳𝘨_𝘷𝘢𝘭_1" arg:_arg_name_2_="𝘢𝘳𝘨_𝘷𝘢𝘭_2" ... />
+<fus-use name="𝘯𝘢𝘮𝘦" arg:𝘢𝘳𝘨_𝘯𝘢𝘮𝘦_1="𝘢𝘳𝘨_𝘷𝘢𝘭_1" arg:𝘢𝘳𝘨_𝘯𝘢𝘮𝘦_2="𝘢𝘳𝘨_𝘷𝘢𝘭_2" ... />
 ```
 
 Example:
