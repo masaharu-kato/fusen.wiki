@@ -2,25 +2,25 @@
 
 ## Values
 
-### fus-v="_variable_"
+### fus-v="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"
 
-Set a inner value of the _variable_ in the element.
+Set a inner value of the 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 in this element.
 
 ```HTML
 <div class="item-name" fus-v="item.name"></div>
 ```
 
-### fus-if="_condition_"
+### fus-if="𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯"
 
-Place the element if _condition_ is evaluated as true.
+Place this element if a value of 𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯 is evaluated as true.
 
 ```HTML
 <button class="buy-item" fus-if="item.stock">Buy</button>
 ```
 
-### fus-if-not="_condition_"
+### fus-if-not="𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯"
 
-Place the element if _condition_ is evaluated as false.
+Place this element if a value of 𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯 is evaluated as false.
 
 ```HTML
 <div fus-if-not="item.stock">Out of stock</div>
@@ -28,7 +28,7 @@ Place the element if _condition_ is evaluated as false.
 
 ### fus-else
 
-Place the element if the evaluation on the above element is not true.
+Place this element if the evaluation on the above element is not true.
 
 ```HTML
 <button class="buy-item" fus-if="item.stock">Buy</button>
@@ -67,32 +67,47 @@ Import the variable for the element
 </dl>
 ```
 
-### fus-with:_var_name_="_variable_"
+### fus-with="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"
 
-Import the variable as _var_name_ for the element
+Import the 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 as `.` inside this element.
 
 ```HTML
-<dl class="item-info" fus-with:item="main_data.main_item">
+<dl class="item-info" fus-with="main_data.main_item">
+  <dt>Item name</dt>
+  <dd fus-v=".name"></dd> ... <!-- main_data.main_item.name -->
+</dl>
+```
+
+### fus-with-as="𝘯𝘢𝘮𝘦"
+
+Specify an alias for the imported variable on the `fus-with` attribute.
+
+```HTML
+<dl class="item-info" fus-with="main_data.main_item" fus-with-as="item">
   <dt>Item name</dt><dd fus-v="item.name"></dd> ...
 </dl>
 ```
 
 ## Flows
 
-### fus-for:_var_name_="_iterable_"
+### fus-for="𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦"
 
-Place the element repeatly using the element of _iterable_ as _var_name_.
+Place the element repeatly using the element of 𝘪𝘵𝘦𝘳𝘢𝘣𝘭𝘦.
 
 ```HTML
 <ul>
-  <li fus-for:item="items" fus-v="item.name"></li>
+  <li fus-for="items">{{.name}}</li>
 </ul>
 ```
+
+### fus-for-as="𝘯𝘢𝘮𝘦"
+
+Specify a variable name for the values in the iterable on the `fus-for` attribute.
 
 ```HTML
 <table>
   <tr><th>name</th><th>price</th><th>stock</th></tr>
-  <tr fus-for:item="items">
+  <tr fus-for="items" fus-for-as="item">
     <td class="item-name" fus-v="item.name"></td>
     <td class="price" fus-v="item.price"></td>
     <td class="stock" fus-v="item.stock"></td>
@@ -102,27 +117,27 @@ Place the element repeatly using the element of _iterable_ as _var_name_.
 
 ### fus-for-else
 
-Place the element if there are no elements on the above element.
+Place this element if there are no elements on the above element.
 
 ```HTML
 <table>
   <tr> ... </tr>
-  <tr fus-for:item="items"> ... </tr>
+  <tr fus-for="items" fus-for-as="item"> ... </tr>
   <tr fus-for-else><td colspan="100%">No items found.</td></tr>
 </table>
 ```
 
-### fus-while="_condition_"
+### fus-while="𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯"
 
-Place the element repeatly while _condition_ is evaluated as true.
+Place this element repeatly while a value of 𝘤𝘰𝘯𝘥𝘪𝘵𝘪𝘰𝘯 is evaluated as true.
 
-### fus-switch="_variable_"
+### fus-switch="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"
 
-Start a switch branch using _variable_
+Start a switch branch using 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦
 
-### fus-case="_value_"
+### fus-case="𝘷𝘢𝘭𝘶𝘦"
 
-Place the element if the value specified by fus-switch is _value_
+Place this element if a value specified by `fus-switch` is 𝘷𝘢𝘭𝘶𝘦.
 
 ```HTML
 <div fus-switch="message.kind" class="message-wrapper">
@@ -140,7 +155,7 @@ Place the element if the value specified by fus-switch is _value_
 
 ### fus-except
 
-Place the element if the above element raises any exception
+Place this element if the above element raises any exception.
 
 ```HTML
 <dl class="item-info" fus-with:item="main_data.main_item">
@@ -151,7 +166,7 @@ Place the element if the above element raises any exception
 
 ### fus-finally
 
-Place the element if the above element have been processed without any exceptions
+Place this element if the above element have been processed without any exceptions.
 
 ```HTML
 <dl class="item-info" fus-with:item="main_data.main_item">
@@ -163,13 +178,13 @@ Place the element if the above element have been processed without any exception
 
 ## Functions
 
-### fus-def="_name_"
+### fus-def="𝘯𝘢𝘮𝘦"
 
-Define a new function _name_ using the element
+Define a new function 𝘯𝘢𝘮𝘦 using the element.
 
-### fus-def-arg:_arg_name_
+### fus-def-arg:𝘢𝘳𝘨_𝘯𝘢𝘮𝘦
 
-Define an argument _arg_name_ for the function definition
+Define an argument 𝘢𝘳𝘨_𝘯𝘢𝘮𝘦 for the function definition.
 
 ```HTML
 <div fus-def="item-panel" fus-def-arg:item class="item-panel">
@@ -177,13 +192,13 @@ Define an argument _arg_name_ for the function definition
 </div>
 ```
 
-### fus-use="_name_"
+### fus-use="𝘯𝘢𝘮𝘦"
 
-Apply the function _name_ to the element
+Apply the function 𝘯𝘢𝘮𝘦 to this element.
 
-### fus-arg:_arg_name_="_variable_"
+### fus-arg:𝘢𝘳𝘨_𝘯𝘢𝘮𝘦="𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦"
 
-Set the argument _arg_name_ to _variable_ for the function use
+Set the argument 𝘢𝘳𝘨_𝘯𝘢𝘮𝘦 to 𝘷𝘢𝘳𝘪𝘢𝘣𝘭𝘦 for the function use.
 
 ```HTML
 <div fus-use="item-panel" fus-arg:item="main-item"></div>
